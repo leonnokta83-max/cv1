@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leon Ogasawara Walker — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  [data-theme="dark"] {
+    --text: #e8e4de;
+    --text-mid: #a09890;
+    --text-soft: #665e56;
+    --border: rgba(255,255,255,0.09);
+    --bg: #141210;
+    --surface: #1c1916;
+    --pill-blue-bg: rgba(55,138,221,0.15);
+    --pill-blue-text: #7db8ec;
+    --pill-coral-bg: rgba(216,90,48,0.15);
+    --pill-coral-text: #e8896a;
+    --pill-gray-bg: rgba(255,255,255,0.07);
+    --pill-gray-text: #a09890;
+    --badge-blue-bg: rgba(55,138,221,0.12);
+    --badge-blue-text: #7db8ec;
+    --badge-coral-bg: rgba(216,90,48,0.12);
+    --badge-coral-text: #e8896a;
+    --badge-green-bg: rgba(30,160,100,0.12);
+    --badge-green-text: #5ecfa0;
+    --placeholder-bg: #1a1714;
+    --nav-bg: rgba(20,18,16,0.92);
+    --toggle-bg: #2a2522;
+    --toggle-border: rgba(255,255,255,0.12);
+    --hover-bg: #e8e4de;
+    --hover-text: #141210;
+    --lang-bg: rgba(255,255,255,0.04);
+    --lang-border: rgba(255,255,255,0.07);
+  }
+  [data-theme="light"] {
+    --text: #1a1a1a;
+    --text-mid: #555;
+    --text-soft: #888;
+    --border: rgba(0,0,0,0.1);
+    --bg: #faf9f7;
+    --surface: #fff;
+    --pill-blue-bg: #E6F1FB;
+    --pill-blue-text: #0C447C;
+    --pill-coral-bg: #FAECE7;
+    --pill-coral-text: #712B13;
+    --pill-gray-bg: #f0ede8;
+    --pill-gray-text: #666;
+    --badge-blue-bg: #E6F1FB;
+    --badge-blue-text: #0C447C;
+    --badge-coral-bg: #FAECE7;
+    --badge-coral-text: #712B13;
+    --badge-green-bg: #e4f5ec;
+    --badge-green-text: #1a6640;
+    --placeholder-bg: #f0ede8;
+    --nav-bg: rgba(250,249,247,0.92);
+    --toggle-bg: #f0ede8;
+    --toggle-border: rgba(0,0,0,0.1);
+    --hover-bg: #1a1a1a;
+    --hover-text: #fff;
+    --lang-bg: #f5f3f0;
+    --lang-border: rgba(0,0,0,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; transition: background 0.25s, color 0.25s; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 0.5px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .nav-name { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: var(--text); font-family: 'DM Mono', monospace; }
+  .nav-right { display: flex; align-items: center; gap: 4px; }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a { font-size: 12px; color: var(--text-soft); text-decoration: none; padding: 6px 12px; border-radius: 20px; display: flex; align-items: center; gap: 6px; transition: background 0.15s, color 0.15s; }
+  .nav-links a:hover { background: rgba(128,128,128,0.1); color: var(--text); }
+  .nav-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .theme-toggle { width: 34px; height: 34px; border-radius: 50%; background: var(--toggle-bg); border: 0.5px solid var(--toggle-border); cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 8px; transition: background 0.2s; flex-shrink: 0; }
+  .theme-toggle:hover { border-color: rgba(128,128,128,0.3); }
+  .theme-toggle svg { width: 14px; height: 14px; }
+  .icon-sun { display: none; } .icon-moon { display: block; }
+  [data-theme="light"] .icon-sun { display: block; }
+  [data-theme="light"] .icon-moon { display: none; }
+
+  .hero { max-width: 820px; margin: 0 auto; padding: 4rem 2rem 2rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-soft); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 300; color: var(--text); line-height: 1.2; letter-spacing: -0.02em; }
+  h1 span { font-weight: 500; }
+  .hero-desc { font-size: 14px; color: var(--text-mid); margin-top: 12px; max-width: 440px; line-height: 1.75; }
+  .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+  .pill { font-size: 11px; padding: 5px 12px; border-radius: 999px; border: 0.5px solid var(--border); color: var(--text-mid); background: var(--surface); white-space: nowrap; }
+  .pill-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); border-color: transparent; }
+  .pill-coral { background: var(--pill-coral-bg); color: var(--pill-coral-text); border-color: transparent; }
+  .pill-gray { background: var(--pill-gray-bg); color: var(--pill-gray-text); border-color: var(--lang-border); }
+
+  /* languages strip */
+  .langs { max-width: 820px; margin: 0 auto; padding: 0 2rem 2rem; }
+  .langs-inner { background: var(--lang-bg); border: 0.5px solid var(--lang-border); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lang-label { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--text-soft); letter-spacing: 0.08em; text-transform: uppercase; margin-right: 4px; }
+  .lang-item { font-size: 12px; color: var(--text-mid); padding: 3px 10px; border-radius: 999px; border: 0.5px solid var(--lang-border); background: transparent; white-space: nowrap; }
+  .lang-item.native { color: var(--text); border-color: var(--border); }
+
+  main { max-width: 820px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  .section { margin-bottom: 3.5rem; }
+  .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .track-bar { height: 1.5px; border-radius: 1px; flex: 1; }
+  .track-bar-blue { background: #378ADD; }
+  .track-bar-coral { background: #D85A30; }
+  .track-bar-muted { background: var(--border); }
+  .section-title { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .section-sub { font-size: 11px; color: var(--text-soft); margin-bottom: 16px; font-family: 'DM Mono', monospace; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 12px; padding: 14px 16px; border-left-width: 2.5px; transition: transform 0.15s, box-shadow 0.15s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+  .card-blue { border-left-color: #378ADD; }
+  .card-coral { border-left-color: #D85A30; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--text); }
+  .card-sub { font-size: 11px; color: var(--text-soft); margin-top: 3px; line-height: 1.5; }
+  .card-platform { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--text-soft); margin-top: 5px; }
+  .badge { display: inline-block; font-size: 9px; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-top: 8px; }
+  .badge-blue { background: var(--badge-blue-bg); color: var(--badge-blue-text); }
+  .badge-coral { background: var(--badge-coral-bg); color: var(--badge-coral-text); }
+  .badge-green { background: var(--badge-green-bg); color: var(--badge-green-text); }
+  .badge-pending { background: transparent; color: var(--text-soft); border: 0.5px dashed var(--border); }
+
+  .showreel { background: var(--surface); border: 0.5px solid var(--border); border-left: 2.5px solid #D85A30; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 10px; transition: transform 0.15s, box-shadow 0.15s; text-decoration: none; }
+  .showreel:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+  .play-btn { width: 36px; height: 36px; border-radius: 50%; background: #D85A30; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s, transform 0.1s; }
+  .showreel:hover .play-btn { background: #c04a22; transform: scale(1.08); }
+  .play-tri { width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:11px solid #fff; margin-left:3px; }
+
+  .nda-note { font-size: 11px; color: var(--text-soft); font-family: 'DM Mono', monospace; padding: 10px 14px; border-radius: 8px; border: 0.5px dashed var(--border); margin-top: 10px; text-align: center; }
+
+  .photo-placeholder { background: var(--placeholder-bg); border-radius: 12px; height: 120px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-soft); font-family: 'DM Mono', monospace; border: 0.5px dashed var(--border); margin-bottom: 10px; letter-spacing: 0.05em; }
+
+  .contact-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-mid); text-decoration: none; background: var(--surface); border: 0.5px solid var(--border); border-radius: 999px; padding: 7px 16px; font-family: 'DM Mono', monospace; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  .contact-link:hover { background: var(--hover-bg); color: var(--hover-text); border-color: transparent; }
+  .contact-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  footer { border-top: 0.5px solid var(--border); padding: 1.5rem 2rem; text-align: center; font-size: 11px; color: var(--text-soft); font-family: 'DM Mono', monospace; }
+
+  .fade-in { opacity: 0; transform: translateY(12px); animation: fadeUp 0.5s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.1s; } .d3 { animation-delay: 0.15s; } .d4 { animation-delay: 0.2s; } .d5 { animation-delay: 0.25s; }
+
+  @media (max-width: 600px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+    .hero-right { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    .cards { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">LOW</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#teaching"><div class="nav-dot" style="background:#378ADD"></div>Teaching</a></li>
+      <li><a href="#acting"><div class="nav-dot" style="background:#D85A30"></div>Acting</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="#a09890" stroke-width="2" stroke-linecap="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero fade-in">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Portfolio</div>
+    <h1>Leon<br><span>Ogasawara Walker</span></h1>
+    <p class="hero-desc">EFL teacher and screen performer based in South London. CertTESOL qualified (April 2026). Supporting artist credits across Netflix, Warner Bros, and Amazon. Multilingual, adaptable, and experienced working with people across cultures.</p>
+  </div>
+  <div class="hero-right">
+    <span class="pill pill-blue">CertTESOL · April 2026</span>
+    <span class="pill pill-coral">Supporting artist · 2020–present</span>
+    <span class="pill">South London</span>
+  </div>
+</header>
+
+<div class="langs fade-in d1">
+  <div class="langs-inner">
+    <span class="lang-label">Languages</span>
+    <span class="lang-item native">English — native</span>
+    <span class="lang-item">Japanese</span>
+    <span class="lang-item">Portuguese — B2</span>
+    <span class="lang-item">Spanish — intermediate</span>
+    <span class="lang-item">French — basic</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- TEACHING -->
+  <section class="section fade-in d2" id="teaching">
+    <div class="section-header">
+      <div class="section-title">Teaching</div>
+      <div class="track-bar track-bar-blue"></div>
+    </div>
+    <div class="section-sub">CertTESOL · Lewis Teacher Training Centre · completed April 2026</div>
+    <div class="cards">
+      <div class="card card-blue">
+        <div class="card-title">CV</div>
+        <div class="card-sub">Teaching experience, qualifications, and background</div>
+        <span class="badge badge-blue">PDF</span>
+      </div>
+      <div class="card card-blue">
+        <div class="card-title">CertTESOL report</div>
+        <div class="card-sub">End-of-course assessment · Lewis Teacher Training Centre · 2026</div>
+        <span class="badge badge-blue">Cert</span>
+      </div>
+      <div class="card card-blue">
+        <div class="card-title">Tutor feedback</div>
+        <div class="card-sub">Observed lesson reports · Abby Croucher · Lewis TTC</div>
+        <span class="badge badge-blue">Doc</span>
+      </div>
+    </div>
+    <div class="cards" style="margin-top:10px">
+      <div class="card card-blue">
+        <div class="card-title">Example lesson plan · LP6</div>
+        <div class="card-sub">Food complaint adjectives · PPP methodology · lower-level adults</div>
+        <span class="badge badge-blue">PDF</span>
+      </div>
+      <div class="card card-blue">
+        <div class="card-title">Materials created</div>
+        <div class="card-sub">TripAdvisor reading text, communicative role-play cards, star challenge differentiation</div>
+        <span class="badge badge-blue">Assets</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTING -->
+  <section class="section fade-in d3" id="acting">
+    <div class="section-header">
+      <div class="section-title">Extras / Acting</div>
+      <div class="track-bar track-bar-coral"></div>
+    </div>
+    <div class="section-sub">Entertainment Partners · supporting artist 2020–present · Netflix · Warner Bros · Amazon · Apple TV</div>
+
+    <div class="photo-placeholder">headshot — replace img tag with photo from CV</div>
+
+    <a class="showreel" href="https://youtu.be/-ekoLQd1Yrw" target="_blank" rel="noopener">
+      <div class="play-btn"><div class="play-tri"></div></div>
+      <div>
+        <div class="card-title">Showreel</div>
+        <div class="card-sub">Firearms handling training footage · further clips added as productions release</div>
+      </div>
+    </a>
+
+    <div class="cards">
+      <div class="card card-coral">
+        <div class="card-title">The Three-Body Problem</div>
+        <div class="card-sub">Youth communist worker · opening scene · holding the Little Red Book</div>
+        <div class="card-platform">Netflix · 2020</div>
+        <span class="badge badge-pending">Screencap pending release</span>
+      </div>
+      <div class="card card-coral">
+        <div class="card-title">Project Hail Mary</div>
+        <div class="card-sub">Scientist background</div>
+        <div class="card-platform">Netflix · 2025</div>
+        <span class="badge badge-pending">Screencap pending release</span>
+      </div>
+      <div class="card card-coral">
+        <div class="card-title">Scorpions</div>
+        <div class="card-sub">Crowd background · multiple countries depicted</div>
+        <div class="card-platform">Warner Bros</div>
+        <span class="badge badge-pending">Screencap pending release</span>
+      </div>
+    </div>
+    <div class="nda-note">Additional productions currently under NDA</div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section fade-in d4" id="contact">
+    <div class="section-header">
+      <div class="section-title">Contact</div>
+      <div class="track-bar track-bar-muted"></div>
+    </div>
+    <div class="section-sub">get in touch</div>
+    <div class="contact-row">
+
+      <a class="contact-link" href="mailto:leonnokt@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/>
+        </svg>
+        leonnokt@gmail.com
+      </a>
+
+      <a class="contact-link" href="https://www.linkedin.com/in/leon-walker-low/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <a class="contact-link" href="https://www.instagram.com/leon.m0v/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+        </svg>
+        leon.m0v
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>Leon Ogasawara Walker · updated April 2026</footer>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>
+
+</body>
+</html>
